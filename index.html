@@ -81,44 +81,23 @@
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:18px">
         <sc-for list="{{ months }}" as="mo" hint-placeholder-count="6">
           <div style="background:#fffdf8;border:1px solid #e9dfc6;border-radius:14px;padding:16px 16px 14px;box-shadow:0 1px 3px rgba(60,50,20,0.05)">
-            <div style="font-size:14.5px;font-weight:700;text-align:center;margin-bottom:12px;color:#1e3d28">{{ mo.title }}</div>
-            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:5px">
-              <sc-for list="{{ weekdays }}" as="w" hint-placeholder-count="7">
-                <div style="text-align:center;font-size:10.5px;font-weight:600;color:#a49c80;text-transform:uppercase;letter-spacing:.03em">{{ w }}</div>
-              </sc-for>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px">
-              <sc-for list="{{ mo.days }}" as="d" hint-placeholder-count="35">
-                <button onClick="{{ d.onClick }}" style="{{ d.style }}"><span style="{{ d.numStyle }}">{{ d.label }}</span><span style="{{ d.crossStyle }}">×</span></button>
-              </sc-for>
+            <div onClick="{{ mo.toggle }}" style="{{ mo.headerStyle }}"><span>{{ mo.title }}</span><span style="color:#a49c80;font-size:13px">{{ mo.chev }}</span></div>
+            <div style="{{ mo.gridStyle }}">
+              <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:5px">
+                <sc-for list="{{ weekdays }}" as="w" hint-placeholder-count="7">
+                  <div style="text-align:center;font-size:10.5px;font-weight:600;color:#a49c80;text-transform:uppercase;letter-spacing:.03em">{{ w }}</div>
+                </sc-for>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px">
+                <sc-for list="{{ mo.days }}" as="d" hint-placeholder-count="35">
+                  <button onClick="{{ d.onClick }}" style="{{ d.style }}"><span style="{{ d.numStyle }}">{{ d.label }}</span><span style="{{ d.crossStyle }}">×</span></button>
+                </sc-for>
+              </div>
             </div>
           </div>
         </sc-for>
       </div>
 
-      <sc-if value="{{ showDetails }}" hint-placeholder-val="{{ true }}">
-        <div style="background:#fffdf8;border:1px solid #e9dfc6;border-radius:14px;padding:24px 26px;margin-top:24px;box-shadow:0 1px 3px rgba(60,50,20,0.05)">
-          <h3 style="font-family:'Newsreader',serif;font-size:21px;font-weight:600;color:#1e3d28;margin-bottom:2px">{{ t.aboutTitle }}</h3>
-          <div style="width:44px;height:2px;background:#c9a94e;margin:10px 0 18px"></div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 26px">
-            <sc-for list="{{ facts }}" as="f" hint-placeholder-count="7">
-              <div style="border-bottom:1px solid #f0e8d3;padding-bottom:10px">
-                <div style="font-size:11.5px;color:#a49c80;font-weight:600;text-transform:uppercase;letter-spacing:.03em;margin-bottom:3px">{{ f.k }}</div>
-                <div style="font-size:14.5px;font-weight:700;color:#23281f">{{ f.v }}</div>
-              </div>
-            </sc-for>
-          </div>
-          <div style="font-size:12px;color:#a49c80;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:22px 0 12px">{{ t.idealFor }}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px">
-            <sc-for list="{{ idealChips }}" as="c" hint-placeholder-count="6">
-              <span style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:#f6f0e1;border:1px solid #e6dcc2;border-radius:100px;font-size:13px;color:#2a3524;font-weight:500"><span style="width:6px;height:6px;border-radius:50%;background:#b3922f"></span>{{ c }}</span>
-            </sc-for>
-          </div>
-          <div style="display:flex;align-items:center;gap:12px;background:#1e3d28;color:#eef3ea;border-radius:11px;padding:14px 18px;margin-top:20px;font-size:13px;line-height:1.5">
-            <span style="color:#e7c976;font-size:16px">🛡</span><span>{{ t.compliance }}</span>
-          </div>
-        </div>
-      </sc-if>
     </section>
 
     <aside style="{{ asideStyle }}">
@@ -161,6 +140,30 @@
         <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.14);font-size:13px;color:#e7c976;font-weight:600">⏱ {{ t.responseTime }}</div>
       </div>
     </aside>
+
+    <sc-if value="{{ showDetails }}" hint-placeholder-val="{{ true }}">
+      <div style="grid-column:1/-1;background:#fffdf8;border:1px solid #e9dfc6;border-radius:14px;padding:24px 26px;box-shadow:0 1px 3px rgba(60,50,20,0.05)">
+        <h3 style="font-family:'Newsreader',serif;font-size:21px;font-weight:600;color:#1e3d28;margin-bottom:2px">{{ t.aboutTitle }}</h3>
+        <div style="width:44px;height:2px;background:#c9a94e;margin:10px 0 18px"></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 26px">
+          <sc-for list="{{ facts }}" as="f" hint-placeholder-count="7">
+            <div style="border-bottom:1px solid #f0e8d3;padding-bottom:10px">
+              <div style="font-size:11.5px;color:#a49c80;font-weight:600;text-transform:uppercase;letter-spacing:.03em;margin-bottom:3px">{{ f.k }}</div>
+              <div style="font-size:14.5px;font-weight:700;color:#23281f">{{ f.v }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size:12px;color:#a49c80;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:22px 0 12px">{{ t.idealFor }}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ idealChips }}" as="c" hint-placeholder-count="6">
+            <span style="display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:#f6f0e1;border:1px solid #e6dcc2;border-radius:100px;font-size:13px;color:#2a3524;font-weight:500"><span style="width:6px;height:6px;border-radius:50%;background:#b3922f"></span>{{ c }}</span>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;background:#1e3d28;color:#eef3ea;border-radius:11px;padding:14px 18px;margin-top:20px;font-size:13px;line-height:1.5">
+          <span style="color:#e7c976;font-size:16px">🛡</span><span>{{ t.compliance }}</span>
+        </div>
+      </div>
+    </sc-if>
   </main>
 
   <footer style="border-top:1px solid #e9dfc6;background:#fffdf8;padding:20px 28px;text-align:center">
@@ -418,7 +421,7 @@ class Component extends DCLogic {
     reportFilter: { from:"", to:"", company:"", minDur:"0", status:"" },
     showLogin:false, loginEmail:"", loginPass:"", loginErr:"", openEmail:null,
     lockFrom:"", lockTo:"", lockNote:"", lockErr:"",
-    bkMonth:null, bkOpen:null, emMonth:null, emOpen:null
+    bkMonth:null, bkOpen:null, emMonth:null, emOpen:null, openMonth:0
   };
 
   STR = {
@@ -652,6 +655,7 @@ class Component extends DCLogic {
 
     const now=new Date(); now.setDate(1);
     const months=[];
+    const mob=(st.vw||1200)<640;
     const base="position:relative;height:40px;display:flex;align-items:center;justify-content:center;border-radius:9px;font-size:14px;font-weight:600;border:1px solid transparent;background:#fffdf8";
     for(let mi=0; mi<6; mi++){
       const d=new Date(now.getFullYear(), now.getMonth()+mi, 1);
@@ -678,7 +682,10 @@ class Component extends DCLogic {
         }
         days.push({label:String(day), style, numStyle, crossStyle, onClick: selectable?()=>this.pickDay(isoStr):()=>{}});
       }
-      months.push({title, days});
+      const mopen = !mob || st.openMonth===mi;
+      months.push({ title, days, gridStyle: mopen?"":"display:none", chev: mob?(mopen?"▾":"▸"):"",
+        headerStyle: mob ? "display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:14.5px;font-weight:700;color:#1e3d28;margin-bottom:12px" : "font-size:14.5px;font-weight:700;text-align:center;margin-bottom:12px;color:#1e3d28",
+        toggle: mob ? (()=>this.setState(s=>({openMonth: s.openMonth===mi?-1:mi}))) : (()=>{}) });
     }
 
     const both = st.selStart && st.selEnd;
